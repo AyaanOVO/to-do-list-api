@@ -14,7 +14,7 @@ load_dotenv()
 #)
 
 # MYSQL or PostgreSQL Series
-SQLALCHEMY_DATABASE_URL = os.getenv('SQLALCHEMY_DATABASE_URL')
+SQLALCHEMY_DATABASE_URL = "sqlite:///./test.db"
 
 # MYSQL or PostgreSQL Series
 engine = create_engine(

@@ -2,13 +2,13 @@ import sys
 sys.path.append("..")
 
 from starlette.responses import RedirectResponse
-
+from passlib.context import CryptContext
 from fastapi import Depends, HTTPException, status, APIRouter, Request, Response, Form
 from typing import Optional
-import models
+from .. import models
 from passlib.context import CryptContext
 from sqlalchemy.orm import Session
-from database import SessionLocal, engine
+from ..database import SessionLocal, engine
 from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer
 from datetime import datetime, timedelta
 from jose import jwt, JWTError
@@ -60,11 +60,13 @@ def get_db():
     finally:
         db.close()
 
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
-def get_password_hash(password):
-    return bcrypt_context.hash(password)
-
-
+def get_password_hash(password: str):
+    password = password.strip()
+    if len(password) > 72:
+        password = password[:72]
+    return pwd_context.hash(password)
 def verify_password(plain_password, hashed_password):
     return bcrypt_context.verify(plain_password, hashed_password)
 
